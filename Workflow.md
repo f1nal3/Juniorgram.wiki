@@ -1,0 +1,1 @@
+Common guidelines for working on a project.
