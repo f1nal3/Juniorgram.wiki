@@ -1,5 +1,5 @@
-[How to add packages into the workflow](#how-to-add-packages-into-the-workflow)
-[How to add packages into Docker image](#how-to-add-packages-into-docker-image)
+1.  [How to add packages into the workflow](#how-to-add-packages-into-the-workflow)
+2.  [How to add packages into Docker image](#how-to-add-packages-into-docker-image)
 
 # Workflow and GitHub Actions.
 
@@ -226,18 +226,20 @@ The following examples show you how to install certain packages:
 
 To install packages in a Docker image, the packages should be defined in the Dockerfile.
 
+Our Dockerfile: 
 ```dockerfile
-FROM alpine:latest
+FROM alpine:latest - specifies the base (parent) image.
 
-COPY . /usr/src/build
+COPY . /usr/src/build - copies the contents of the current directory to /usr/src/build.
 
-WORKDIR /usr/src/build
+WORKDIR /usr/src/build - sets current directory as working directory. All commands will be built from this directory.
 
-RUN apk update && apk upgrade && apk add --no-cache cmake make gcc g++ bash git python3 linux-headers
+RUN apk update && apk upgrade && apk add --no-cache cmake make gcc g++ bash git python3 linux-headers - his line specifies the packages you need to run. They are listed with a space after the --no-cache flag. 
 
 RUN wget -qO- https://bootstrap.pypa.io/get-pip.py | python3 \
-&& pip3 install conan
+&& pip3 install conan - in this line we use wget to download the file and give the output from the downloaded file to the python3 interpreter, pip3 is installed and conan is installed to install the libraries. 
 
 RUN cmake -DCMAKE_BUILD_TYPE=Release . \
-&& cmake --build . 
+&& cmake --build . - run build project
 ```
+Again, since we are using the alpine distribution, before installing the necessary packages, it is worth looking to see if they are in the apk package manager([packages list ](https://pkgs.alpinelinux.org/packages)). If they are there, you can install them as shown in the example. If not, then it makes sense to see if these packages are in pip. If not, then there is an option to build from source files :) 
