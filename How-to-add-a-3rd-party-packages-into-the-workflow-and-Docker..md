@@ -1,3 +1,6 @@
+[How to add packages into the workflow](#how-to-add-packages-into-the-workflow)
+[How to add packages into Docker image](#how-to-add-packages-into-docker-image)
+
 # Workflow and GitHub Actions.
 
 A workflow is a configurable automated process made up of one or more jobs. You must create a YAML file to define your workflow configuration.
@@ -83,7 +86,7 @@ Ubuntu 20.04 \
 Ubuntu 18.04 \
 Ubuntu 16.04 \
 macOS Big Sur 11.0 \
-macOS Catalina 10.15 \
+macOS Catalina 10.15 
 
 Example
 ```yaml
@@ -110,12 +113,19 @@ Result - we can click to button 'Run workflow'
 ![](https://i2.wp.com/user-images.githubusercontent.com/1865328/86147571-2de93700-babf-11ea-8a08-e4beffd3abe9.png?ssl=1)
 
 *  Steps represent a sequence of tasks that will be executed as part of the job.
-1. All config is written in yaml, so it is important to follow the syntax and indentation, a new entity in the list starts with - \
-2. The steps are essentially an ordered list. They will be executed one by one strictly in sequence \
+1. All config is written in yaml, so it is important to follow the syntax and indentation, a new entity in the list starts with "-" 
+2. The steps are essentially an ordered list. They will be executed one by one strictly in sequence 
 
 Example
 ```yaml
   steps:
+```
+
+* Name. Name is just for display in the interface, you can do without it just fine.
+
+Example
+```yaml
+  name: build
 ```
 
 *  Uses. Specify an action to run as part of a step in your job. You can use an action defined in the same repository as the workflow, a public repository elsewhere on GitHub, or in a published Docker container image. Here we specify the name of some already written action, if we want to use it. The action can be a specific branch in a specific repository (any repository), it can be code stored in a neighboring folder, or it can be a docker-image ([full list](https://docs.github.com/en/actions/reference/workflow-syntax-for-github-actions#jobsjob_idstepsuses))
@@ -156,5 +166,78 @@ run: |
   docker run --rm --name juniorgram-container juniorgram:1.0
 ```
 
-* Let's move on to the most important thing, how do we use the packages that we need. It really depends on the environment in which you are running your virtual machine. 
+## How to add packages into the workflow
+* Let's move on to the most important thing, how do we use the packages that we need. It really depends on the environment in which you are running virtual machine on Github or locally.
 
+If you want to use the packages needed to implement a new feature, it is recommended to first find out **if they are included in the standard build of the machine** on which you want to test your feature. Take, for example, ubuntu.We need cmake for the build but we have it in the standard build, then we know that ubuntu has the apt package manager and we can use it to install our cmake. 
+
+Example 
+
+```yaml
+   - name: Setup CMake
+      run: |
+        sudo apt-get -y install cmake
+        cmake --version 
+```
+We also do sudo ```sudo apt update``` to get the latest version of the packages we need. 
+The following example shows how we can use a package that is originally in the ubuntu distribution:
+
+```yaml
+      - name: Build Docker image.
+        run: |
+          sudo docker build . -t juniorgram:1.0
+          docker run --rm --name juniorgram-container juniorgram:1.0
+```
+
+The following examples show you how to install certain packages:
+
+```yaml 
+- name: Setup CLang compiler
+      run: |
+        sudo apt-get update
+        sudo apt-get -y update
+        sudo bash -c "$(wget -O - https://apt.llvm.org/llvm.sh)"
+    - name: Setup CMake
+      run: |
+        sudo apt-get -y install cmake
+        cmake --version
+    - name: Setup python
+      uses: actions/setup-python@v2
+      with:
+        python-version: '3.8'
+
+    - name: Install pip dependencies
+      uses:  BSFishy/pip-action@v1
+      with:
+        packages: |
+          conan
+          mako
+    - name: Setup conan dependencies
+      run: |
+        conan remote add bincrafters https://api.bintray.com/conan/bincrafters/public-conan
+    - name: Download libraries from Conan
+      run: |
+        export CC=/usr/bin/clang
+        export CXX=/usr/bin/clang++
+        mkdir ${{ github.workspace }}/Firmware/build && cd ${{ github.workspace }}/Firmware/build
+        conan install ${{ github.workspace }}/Firmware/conanfile.txt --install-folder ${{ runner.workspace }}/Firmware/build/  -s compiler=clang -s compiler.version=10 --build=missing
+```
+# How to add packages into Docker image
+
+To install packages in a Docker image, the packages should be defined in the Dockerfile.
+
+```dockerfile
+FROM alpine:latest
+
+COPY . /usr/src/build
+
+WORKDIR /usr/src/build
+
+RUN apk update && apk upgrade && apk add --no-cache cmake make gcc g++ bash git python3 linux-headers
+
+RUN wget -qO- https://bootstrap.pypa.io/get-pip.py | python3 \
+&& pip3 install conan
+
+RUN cmake -DCMAKE_BUILD_TYPE=Release . \
+&& cmake --build . 
+```
