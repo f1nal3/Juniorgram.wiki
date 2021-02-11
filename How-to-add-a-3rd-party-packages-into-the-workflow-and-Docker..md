@@ -224,7 +224,7 @@ The following examples show you how to install certain packages:
 ```
 # How to add packages into Docker image
 
-To install packages in a Docker image, the packages should be defined in the Dockerfile.
+Below is an example of our docker file and how it looks like to install the necessary packages. You can use this file to make your own docker file with the packages you need.
 
 Our Dockerfile: 
 ```dockerfile
