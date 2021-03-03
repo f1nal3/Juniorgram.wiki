@@ -2,7 +2,7 @@
 
 [Workflow](<https://github.com/f1nal3/Juniorgram/wiki/Workflow>)  
 
-[Style Guides](<https://github.com/f1nal3/Juniorgram/wiki/StyleGuides>)  
+[Style Guides](<https://github.com/f1nal3/Juniorgram/wiki/Как-писать-код-на-CXX>)  
 
 [Legacy Artifacts](<https://github.com/f1nal3/Juniorgram/wiki/Legacy>)  
 
