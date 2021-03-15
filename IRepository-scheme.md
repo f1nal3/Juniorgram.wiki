@@ -16,6 +16,6 @@ Since we mirror the way the data is stored - all of those points can share the s
 IRepository dictates all possible cases for storing or getting data.
 Each counterpart described above implements IRepository via corresponding adapters.
 
-## Schema
+## Schema for PostgreSQL case
 
 ![Basic Repository schema](https://i.ibb.co/54yzrzw/Screenshot-2021-03-15-at-23-49-42.png)
