@@ -1,13 +1,13 @@
 **For getChannelList:**
   CREATE TABLE channels
   ( 
-    channel_id serial PRIMARY KEY,
+    channel_id SERIAL PRIMARY KEY,
     channel_name VARCHAR (255) UNIQUE NOT NULL
   );
 
 **For getMessageHistory:**
-  create table messages
+  CREATE TABLE messages
   (
-    user_id integer,
-    message text
+    user_id SERIAL PRIMARY KEY,
+    message TEXT 
   );
