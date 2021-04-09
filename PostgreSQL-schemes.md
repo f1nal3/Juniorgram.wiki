@@ -196,3 +196,5 @@ REFERENCES "Users" ("ID") ON DELETE SET NULL;
 
 ALTER TABLE "ChannelLinks" ADD FOREIGN KEY ("LinkID")
 REFERENCES "Links" ("LinkID") ON DELETE SET NULL;
+
+![](https://user-images.githubusercontent.com/47822816/114143550-fb594e00-991c-11eb-9f39-9a00d29c7327.png)
