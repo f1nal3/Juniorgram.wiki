@@ -33,13 +33,13 @@ CREATE TABLE "UserChannlesData" (
   "UserID"       int          NOT NULL,
   "ChannelID"    int          NOT NULL
 );
--- ==================================================================
+
 CREATE TABLE "Channels" (
   "ID"           serial       PRIMARY KEY,
   "CreatorID"    int          UNIQUE NOT NULL,
   "PinnedMsg"    text
 );
--- ==================================================================
+
 CREATE TABLE "ChannelUsers" (
   "ChannelID"    int          NOT NULL,
   "UserID"       int          NOT NULL
@@ -51,7 +51,7 @@ CREATE TABLE "ChannelMsgs" (
   "SendTime"     timestamp    NOT NULL,
   "Msg"          text         NOT NULL
 );
--- ==================================================================
+
 CREATE TABLE "ChannelImages" (
   "ChannelID"    int          NOT NULL,
   "ImageID"      int          NOT NULL,
@@ -86,7 +86,7 @@ CREATE TABLE "ChannelLinks" (
   "SaveDate"    timestamp 	  NOT NULL,
   "SenderID"    int 		  NOT NULL
 );
--- ==================================================================
+
 CREATE TABLE "Images" (
   "ImageID"     serial 		  PRIMARY KEY,
   "ImageName"   varchar(32)   NOT NULL,
@@ -115,44 +115,43 @@ CREATE TABLE "Links" (
   "LinkID" 		serial 		  PRIMARY KEY,
   "Link" 		varchar(64)   NOT NULL
 );
--- ==================================================================
--- ==================================================================
+
 ALTER TABLE "UserAccountData" ADD FOREIGN KEY ("UserID")
 REFERENCES "Users" ("ID") ON DELETE CASCADE;
--- ==================================================================
+
 ALTER TABLE "UserPersonalData" ADD FOREIGN KEY ("UserID") 
 REFERENCES "Users" ("ID") ON DELETE SET NULL;
--- ==================================================================
+
 ALTER TABLE "UserFriendsData" ADD FOREIGN KEY ("UserID")
 REFERENCES "Users" ("ID") ON DELETE SET NULL;
 
 ALTER TABLE "UserFriendsData" ADD FOREIGN KEY ("FriendID")
 REFERENCES "Users" ("ID") ON DELETE SET NULL;
--- ==================================================================
+
 ALTER TABLE "UserOwnsMsgs" ADD FOREIGN KEY ("FromID")
 REFERENCES "Users" ("ID") ON DELETE SET NULL;
--- ==================================================================
+
 ALTER TABLE "UserChannlesData" ADD FOREIGN KEY ("UserID")
 REFERENCES "Users" ("ID") ON DELETE SET NULL;
 
 ALTER TABLE "UserChannlesData" ADD FOREIGN KEY ("ChannelID")
 REFERENCES "Channels" ("ID") ON DELETE SET NULL;
- -- ==================================================================
+
 ALTER TABLE "Channels" ADD FOREIGN KEY ("CreatorID")
 REFERENCES "Users" ("ID") ON DELETE SET NULL;
--- ==================================================================
+
 ALTER TABLE "ChannelUsers" ADD FOREIGN KEY ("ChannelID")
 REFERENCES "Channels" ("ID") ON DELETE SET NULL;
 
 ALTER TABLE "ChannelUsers" ADD FOREIGN KEY ("UserID")
 REFERENCES "Users" ("ID") ON DELETE SET NULL;
--- ==================================================================
+
 ALTER TABLE "ChannelMsgs" ADD FOREIGN KEY ("ChannelID")
 REFERENCES "Channels" ("ID") ON DELETE SET NULL;
 
 ALTER TABLE "ChannelMsgs" ADD FOREIGN KEY ("SenderID")
 REFERENCES "Users" ("ID") ON DELETE SET NULL;
--- ==================================================================
+
 ALTER TABLE "ChannelImages" ADD FOREIGN KEY ("ChannelID")
 REFERENCES "Channels" ("ID") ON DELETE SET NULL;
 
@@ -161,7 +160,7 @@ REFERENCES "Users" ("ID") ON DELETE SET NULL;
 
 ALTER TABLE "ChannelImages" ADD FOREIGN KEY ("ImageID")
 REFERENCES "Images" ("ImageID") ON DELETE SET NULL;
--- ==================================================================
+
 ALTER TABLE "ChannelFiles" ADD FOREIGN KEY ("ChannelID")
 REFERENCES "Channels" ("ID") ON DELETE SET NULL;
 
@@ -170,7 +169,7 @@ REFERENCES "Users" ("ID") ON DELETE SET NULL;
 
 ALTER TABLE "ChannelFiles" ADD FOREIGN KEY ("FileID")
 REFERENCES "Files" ("FileID") ON DELETE SET NULL;
--- ==================================================================
+
 ALTER TABLE "ChannelVideos" ADD FOREIGN KEY ("ChannelID")
 REFERENCES "Channels" ("ID") ON DELETE SET NULL;
 
@@ -179,7 +178,7 @@ REFERENCES "Users" ("ID") ON DELETE SET NULL;
 
 ALTER TABLE "ChannelVideos" ADD FOREIGN KEY ("VideoID")
 REFERENCES "Videos" ("VideoID") ON DELETE SET NULL;
--- ==================================================================
+
 ALTER TABLE "ChannelAudio" ADD FOREIGN KEY ("ChannelID")
 REFERENCES "Channels" ("ID") ON DELETE SET NULL;
 
@@ -188,7 +187,7 @@ REFERENCES "Users" ("ID") ON DELETE SET NULL;
 
 ALTER TABLE "ChannelAudio" ADD FOREIGN KEY ("AudioID")
 REFERENCES "Audio" ("AudioID") ON DELETE SET NULL;
--- ==================================================================
+
 ALTER TABLE "ChannelLinks" ADD FOREIGN KEY ("ChannelID")
 REFERENCES "Channels" ("ID") ON DELETE SET NULL;
 
@@ -196,5 +195,4 @@ ALTER TABLE "ChannelLinks" ADD FOREIGN KEY ("SenderID")
 REFERENCES "Users" ("ID") ON DELETE SET NULL;
 
 ALTER TABLE "ChannelLinks" ADD FOREIGN KEY ("LinkID")
- REFERENCES "Links" ("LinkID") ON DELETE SET NULL;
--- ==================================================================
+REFERENCES "Links" ("LinkID") ON DELETE SET NULL;
