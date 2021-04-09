@@ -62,7 +62,7 @@ CREATE TABLE "ChannelImages" (
 CREATE TABLE "ChannelFiles" (
   "ChannelID"    int 		  NOT NULL,
   "FileID"       int 		  NOT NULL,
-  "SaveDate"     timestamp    NOT NULL,
+  "SaveDate"     timestamp        NOT NULL,
   "SenderID"     int 		  NOT NULL
 );
 
@@ -76,7 +76,7 @@ CREATE TABLE "ChannelVideos" (
 CREATE TABLE "ChannelAudio" (
   "ChannelID"    int 		  NOT NULL,
   "AudioID"      int 		  NOT NULL,
-  "SaveDate"     timestamp    NOT NULL,
+  "SaveDate"     timestamp        NOT NULL,
   "SenderID"     int 		  NOT NULL
 );
 
@@ -89,31 +89,31 @@ CREATE TABLE "ChannelLinks" (
 
 CREATE TABLE "Images" (
   "ImageID"     serial 		  PRIMARY KEY,
-  "ImageName"   varchar(32)   NOT NULL,
+  "ImageName"   varchar(32)       NOT NULL,
   "ImageData"   bytea 		  NOT NULL
 );
 
 CREATE TABLE "Files" (
-  "FileID" 		serial 		  PRIMARY KEY,
-  "FileName" 	varchar(32)   NOT NULL,
+  "FileID"      serial 		  PRIMARY KEY,
+  "FileName" 	varchar(32)       NOT NULL,
   "FileData" 	bytea 		  NOT NULL
 );
 
 CREATE TABLE "Videos" (
   "VideoID" 	serial 		  PRIMARY KEY,
-  "VideoName"   varchar(32)   NOT NULL,
+  "VideoName"   varchar(32)       NOT NULL,
   "VideoData"   bytea 		  NOT NULL
 );
 
 CREATE TABLE "Audio" (
   "AudioID"     serial 		  PRIMARY KEY,
-  "AudioName"   varchar(32)   NOT NULL,
+  "AudioName"   varchar(32)       NOT NULL,
   "AudioData"   bytea 		  NOT NULL
 );
 
 CREATE TABLE "Links" (
-  "LinkID" 		serial 		  PRIMARY KEY,
-  "Link" 		varchar(64)   NOT NULL
+  "LinkID" 	serial 		  PRIMARY KEY,
+  "Link" 	varchar(64)       NOT NULL
 );
 
 ALTER TABLE "UserAccountData" ADD FOREIGN KEY ("UserID")
