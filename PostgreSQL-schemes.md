@@ -1,4 +1,4 @@
-![JG](https://user-images.githubusercontent.com/47822816/114740801-dae12780-9d52-11eb-826d-b3c0f73aaa93.png)
+![JG](https://user-images.githubusercontent.com/47822816/114896940-7210b280-9e19-11eb-8629-caa20d7490a4.png)
 CREATE TABLE "Users" (
   "ID" serial PRIMARY KEY
 );
@@ -37,6 +37,7 @@ CREATE TABLE "UserChannlesData" (
 
 CREATE TABLE "Channels" (
   "ID"           serial       PRIMARY KEY,
+  "ChannelName"  varchar(64)  UNIQUE NOT NULL,
   "CreatorID"    int          UNIQUE NOT NULL,
   "PinnedMsg"    text
 );
