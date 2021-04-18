@@ -1,5 +1,5 @@
 ![JG](https://user-images.githubusercontent.com/47822816/114896940-7210b280-9e19-11eb-8629-caa20d7490a4.png)
-[https://dbdiagram.io/embed/606dfd09ecb54e10c33f2f76](Diagram)
+[https://dbdiagram.io/embed/606dfd09ecb54e10c33f2f76]
 
 CREATE TABLE "Users" (
   "ID" serial PRIMARY KEY
