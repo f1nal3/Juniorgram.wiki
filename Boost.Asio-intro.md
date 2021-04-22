@@ -7,7 +7,7 @@
 [2. Data integrity](#dataIntegrity) <br>
 [3. Error and exception handling](#errorHandling) <br>
 [4. Big file transmissions](#bigFileTransmissions) <br>
-[5. Using in big projects](#bigProjects) <br>
+[5. Usage in Open Source projects](#bigProjects) <br>
 [6. To read](#toRead) <br>
 
 <a name="IOoperations"><h2>[I/O operations](#1)</h2></a>
@@ -790,7 +790,7 @@ int main()
 }
 ```
 
-<a name="bigProjects"><h2>Using in big projects</h2></a>
+<a name="bigProjects"><h2>Usage in Open Source projects</h2></a>
 There are some libraries such that are based on Boost.Asio.
 
 * [libpion](https://github.com/splunk/pion) - C++ framework for building lightweight HTTP interfaces
