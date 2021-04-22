@@ -1,202 +1,202 @@
 ![JG](https://user-images.githubusercontent.com/47822816/115712281-3f1c7080-a37d-11eb-97d0-de2e8489c815.png)
 https://dbdiagram.io/d/606dfd09ecb54e10c33f2f76
 
-CREATE TABLE "Users" (
-  "ID" serial PRIMARY KEY
+CREATE TABLE users (
+  id serial PRIMARY KEY
 );
 
-CREATE TABLE "UserAccountData" (
-  "UserID"       int          NOT NULL,
-  "Email"        varchar(32)  UNIQUE NOT NULL,
-  "Login"        varchar(128) UNIQUE NOT NULL,
-  "PasswordHash" varchar(128) UNIQUE NOT NULL
+CREATE TABLE user_account_data (
+  user_id       int          NOT NULL,
+  email        varchar(32)  UNIQUE NOT NULL,
+  login        varchar(128) UNIQUE NOT NULL,
+  password_hash varchar(128) UNIQUE NOT NULL
 );
 
-CREATE TABLE "UserPersonalData" (
-  "UserID"       int          NOT NULL,
-  "FirstName"    varchar(32),
-  "SecondName"   varchar(32),
-  "Birthday"     date,
-  "Sex"          boolean
+CREATE TABLE user_personal_data (
+  user_id       int          NOT NULL,
+  first_name    varchar(32),
+  second_name   varchar(32),
+  birthday     date,
+  sex          boolean
 );
 
-CREATE TABLE "UserFriendsData" (
-  "UserID"       int          NOT NULL,
-  "FriendID"     int          UNIQUE NOT NULL
+CREATE TABLE user_friends_data (
+  user_id       int          NOT NULL,
+  friend_id     int          UNIQUE NOT NULL
 );
 
-CREATE TABLE "UserOwnsMsgs" (
-  "FromID"       int          NOT NULL,
-  "ToId"         int          NOT NULL,
-  "SendTime"     timestamp    NOT NULL,
-  "Msg"          text         NOT NULL
+CREATE TABLE user_owns_msgs (
+  from_id       int          NOT NULL,
+  to_id         int          NOT NULL,
+  send_time     timestamp    NOT NULL,
+  msg          text         NOT NULL
 );
 
-CREATE TABLE "UserChannlesData" (
-  "UserID"       int          NOT NULL,
-  "ChannelID"    int          NOT NULL
+CREATE TABLE user_channles_data (
+  user_id       int          NOT NULL,
+  channel_id    int          NOT NULL
 );
 
-CREATE TABLE "Channels" (
-  "ID"           serial       PRIMARY KEY,
-  "ChannelName"  varchar(64)  UNIQUE NOT NULL,
-  "CreatorID"    int          UNIQUE NOT NULL,
-  "PinnedMsg"    text
+CREATE TABLE channels (
+  id           serial       PRIMARY KEY,
+  channel_name  varchar(64)  UNIQUE NOT NULL,
+  creator_id    int          UNIQUE NOT NULL,
+  pinned_msg    text
 );
 
-CREATE TABLE "ChannelUsers" (
-  "ChannelID"    int          NOT NULL,
-  "UserID"       int          NOT NULL
+CREATE TABLE channel_users (
+  channel_id    int          NOT NULL,
+  user_id       int          NOT NULL
 );
 
-CREATE TABLE "ChannelMsgs" (
-  "ChannelID"    int          NOT NULL,
-  "SenderID"     int          NOT NULL,
-  "SendTime"     timestamp    NOT NULL,
-  "Msg"          text         NOT NULL
+CREATE TABLE channel_msgs (
+  channel_id    int          NOT NULL,
+  sender_id     int          NOT NULL,
+  send_time     timestamp    NOT NULL,
+  msg          text         NOT NULL
 );
 
-CREATE TABLE "ChannelImages" (
-  "ChannelID"    int          NOT NULL,
-  "ImageID"      int          NOT NULL,
-  "SaveDate"     timestamp    NOT NULL,
-  "SenderID"     int          NOT NULL
+CREATE TABLE channel_images (
+  channel_id    int          NOT NULL,
+  image_id      int          NOT NULL,
+  save_date     timestamp    NOT NULL,
+  sender_id     int          NOT NULL
 );
 
-CREATE TABLE "ChannelFiles" (
-  "ChannelID"    int 		  NOT NULL,
-  "FileID"       int 		  NOT NULL,
-  "SaveDate"     timestamp        NOT NULL,
-  "SenderID"     int 		  NOT NULL
+CREATE TABLE channel_files (
+  channel_id    int 		  NOT NULL,
+  file_id       int 		  NOT NULL,
+  save_date     timestamp        NOT NULL,
+  sender_id     int 		  NOT NULL
 );
 
-CREATE TABLE "ChannelVideos" (
-  "ChannelID"    int          NOT NULL,
-  "VideoID"      int          NOT NULL,
-  "SaveDate"     timestamp    NOT NULL,
-  "SenderID"     int          NOT NULL
+CREATE TABLE channel_videos (
+  channel_id    int          NOT NULL,
+  video_id      int          NOT NULL,
+  save_date     timestamp    NOT NULL,
+  sender_id     int          NOT NULL
 );
 
-CREATE TABLE "ChannelAudio" (
-  "ChannelID"    int 		  NOT NULL,
-  "AudioID"      int 		  NOT NULL,
-  "SaveDate"     timestamp        NOT NULL,
-  "SenderID"     int 		  NOT NULL
+CREATE TABLE channel_audio (
+  channel_id    int 		  NOT NULL,
+  audio_id      int 		  NOT NULL,
+  save_date     timestamp        NOT NULL,
+  sender_id     int 		  NOT NULL
 );
 
-CREATE TABLE "ChannelLinks" (
-  "ChannelID"   int 		  NOT NULL,
-  "LinkID"      int 		  NOT NULL,
-  "SaveDate"    timestamp 	  NOT NULL,
-  "SenderID"    int 		  NOT NULL
+CREATE TABLE channel_links (
+  channel_id   int 		  NOT NULL,
+  link_id      int 		  NOT NULL,
+  save_date    timestamp 	  NOT NULL,
+  sender_id    int 		  NOT NULL
 );
 
-CREATE TABLE "Images" (
-  "ImageID"     serial 		  PRIMARY KEY,
-  "ImageName"   varchar(32)       NOT NULL,
-  "ImageData"   bytea 		  NOT NULL
+CREATE TABLE images (
+  image_id     serial 		  PRIMARY KEY,
+  image_name   varchar(32)       NOT NULL,
+  image_data   bytea 		  NOT NULL
 );
 
-CREATE TABLE "Files" (
-  "FileID"      serial 		  PRIMARY KEY,
-  "FileName" 	varchar(32)       NOT NULL,
-  "FileData" 	bytea 		  NOT NULL
+CREATE TABLE files (
+  file_id      serial 		  PRIMARY KEY,
+  file_name 	varchar(32)       NOT NULL,
+  file_data 	bytea 		  NOT NULL
 );
 
-CREATE TABLE "Videos" (
-  "VideoID" 	serial 		  PRIMARY KEY,
-  "VideoName"   varchar(32)       NOT NULL,
-  "VideoData"   bytea 		  NOT NULL
+CREATE TABLE videos (
+  video_id 	serial 		  PRIMARY KEY,
+  video_name   varchar(32)       NOT NULL,
+  video_data   bytea 		  NOT NULL
 );
 
-CREATE TABLE "Audio" (
-  "AudioID"     serial 		  PRIMARY KEY,
-  "AudioName"   varchar(32)       NOT NULL,
-  "AudioData"   bytea 		  NOT NULL
+CREATE TABLE audio (
+  audio_id     serial 		  PRIMARY KEY,
+  audio_name   varchar(32)       NOT NULL,
+  audio_data   bytea 		  NOT NULL
 );
 
-CREATE TABLE "Links" (
-  "LinkID" 	serial 		  PRIMARY KEY,
-  "Link" 	varchar(64)       NOT NULL
+CREATE TABLE links (
+  link_id 	serial 		  PRIMARY KEY,
+  link 	varchar(64)       NOT NULL
 );
 
-ALTER TABLE "UserAccountData" ADD FOREIGN KEY ("UserID")
-REFERENCES "Users" ("ID") ON DELETE CASCADE;
+ALTER TABLE user_account_data ADD FOREIGN KEY (user_id)
+REFERENCES users (id) ON DELETE CASCADE;
 
-ALTER TABLE "UserPersonalData" ADD FOREIGN KEY ("UserID") 
-REFERENCES "Users" ("ID") ON DELETE SET NULL;
+ALTER TABLE user_personal_data ADD FOREIGN KEY (user_id) 
+REFERENCES users (id) ON DELETE SET NULL;
 
-ALTER TABLE "UserFriendsData" ADD FOREIGN KEY ("UserID")
-REFERENCES "Users" ("ID") ON DELETE SET NULL;
+ALTER TABLE user_friends_data ADD FOREIGN KEY (user_id)
+REFERENCES users (id) ON DELETE SET NULL;
 
-ALTER TABLE "UserFriendsData" ADD FOREIGN KEY ("FriendID")
-REFERENCES "Users" ("ID") ON DELETE SET NULL;
+ALTER TABLE user_friends_data ADD FOREIGN KEY (friend_id)
+REFERENCES users (id) ON DELETE SET NULL;
 
-ALTER TABLE "UserOwnsMsgs" ADD FOREIGN KEY ("FromID")
-REFERENCES "Users" ("ID") ON DELETE SET NULL;
+ALTER TABLE user_owns_msgs ADD FOREIGN KEY (from_id)
+REFERENCES users (id) ON DELETE SET NULL;
 
-ALTER TABLE "UserChannlesData" ADD FOREIGN KEY ("UserID")
-REFERENCES "Users" ("ID") ON DELETE SET NULL;
+ALTER TABLE user_channles_data ADD FOREIGN KEY (user_id)
+REFERENCES users (id) ON DELETE SET NULL;
 
-ALTER TABLE "UserChannlesData" ADD FOREIGN KEY ("ChannelID")
-REFERENCES "Channels" ("ID") ON DELETE SET NULL;
+ALTER TABLE user_channles_data ADD FOREIGN KEY (channel_id)
+REFERENCES channels (id) ON DELETE SET NULL;
 
-ALTER TABLE "Channels" ADD FOREIGN KEY ("CreatorID")
-REFERENCES "Users" ("ID") ON DELETE SET NULL;
+ALTER TABLE channels ADD FOREIGN KEY (creator_id)
+REFERENCES users (id) ON DELETE SET NULL;
 
-ALTER TABLE "ChannelUsers" ADD FOREIGN KEY ("ChannelID")
-REFERENCES "Channels" ("ID") ON DELETE SET NULL;
+ALTER TABLE channel_users ADD FOREIGN KEY (channel_id)
+REFERENCES channels (id) ON DELETE SET NULL;
 
-ALTER TABLE "ChannelUsers" ADD FOREIGN KEY ("UserID")
-REFERENCES "Users" ("ID") ON DELETE SET NULL;
+ALTER TABLE channel_users ADD FOREIGN KEY (user_id)
+REFERENCES users (id) ON DELETE SET NULL;
 
-ALTER TABLE "ChannelMsgs" ADD FOREIGN KEY ("ChannelID")
-REFERENCES "Channels" ("ID") ON DELETE SET NULL;
+ALTER TABLE channel_msgs ADD FOREIGN KEY (channel_id)
+REFERENCES channels (id) ON DELETE SET NULL;
 
-ALTER TABLE "ChannelMsgs" ADD FOREIGN KEY ("SenderID")
-REFERENCES "Users" ("ID") ON DELETE SET NULL;
+ALTER TABLE channel_msgs ADD FOREIGN KEY (sender_id)
+REFERENCES users (id) ON DELETE SET NULL;
 
-ALTER TABLE "ChannelImages" ADD FOREIGN KEY ("ChannelID")
-REFERENCES "Channels" ("ID") ON DELETE SET NULL;
+ALTER TABLE channel_images ADD FOREIGN KEY (channel_id)
+REFERENCES channels (id) ON DELETE SET NULL;
 
-ALTER TABLE "ChannelImages" ADD FOREIGN KEY ("SenderID")
-REFERENCES "Users" ("ID") ON DELETE SET NULL;
+ALTER TABLE channel_images ADD FOREIGN KEY (sender_id)
+REFERENCES users (id) ON DELETE SET NULL;
 
-ALTER TABLE "ChannelImages" ADD FOREIGN KEY ("ImageID")
-REFERENCES "Images" ("ImageID") ON DELETE SET NULL;
+ALTER TABLE channel_images ADD FOREIGN KEY (image_id)
+REFERENCES images (image_id) ON DELETE SET NULL;
 
-ALTER TABLE "ChannelFiles" ADD FOREIGN KEY ("ChannelID")
-REFERENCES "Channels" ("ID") ON DELETE SET NULL;
+ALTER TABLE channel_files ADD FOREIGN KEY (channel_id)
+REFERENCES channels (id) ON DELETE SET NULL;
 
-ALTER TABLE "ChannelFiles" ADD FOREIGN KEY ("SenderID")
-REFERENCES "Users" ("ID") ON DELETE SET NULL;
+ALTER TABLE channel_files ADD FOREIGN KEY (sender_id)
+REFERENCES users (id) ON DELETE SET NULL;
 
-ALTER TABLE "ChannelFiles" ADD FOREIGN KEY ("FileID")
-REFERENCES "Files" ("FileID") ON DELETE SET NULL;
+ALTER TABLE channel_files ADD FOREIGN KEY (file_id)
+REFERENCES files (file_id) ON DELETE SET NULL;
 
-ALTER TABLE "ChannelVideos" ADD FOREIGN KEY ("ChannelID")
-REFERENCES "Channels" ("ID") ON DELETE SET NULL;
+ALTER TABLE channel_videos ADD FOREIGN KEY (channel_id)
+REFERENCES channels (id) ON DELETE SET NULL;
 
-ALTER TABLE "ChannelVideos" ADD FOREIGN KEY ("SenderID")
-REFERENCES "Users" ("ID") ON DELETE SET NULL;
+ALTER TABLE channel_videos ADD FOREIGN KEY (sender_id)
+REFERENCES users (id) ON DELETE SET NULL;
 
-ALTER TABLE "ChannelVideos" ADD FOREIGN KEY ("VideoID")
-REFERENCES "Videos" ("VideoID") ON DELETE SET NULL;
+ALTER TABLE channel_videos ADD FOREIGN KEY (video_id)
+REFERENCES videos (video_id) ON DELETE SET NULL;
 
-ALTER TABLE "ChannelAudio" ADD FOREIGN KEY ("ChannelID")
-REFERENCES "Channels" ("ID") ON DELETE SET NULL;
+ALTER TABLE channel_audio ADD FOREIGN KEY (channel_id)
+REFERENCES channels (id) ON DELETE SET NULL;
 
-ALTER TABLE "ChannelAudio" ADD FOREIGN KEY ("SenderID")
-REFERENCES "Users" ("ID") ON DELETE SET NULL;
+ALTER TABLE channel_audio ADD FOREIGN KEY (sender_id)
+REFERENCES users (id) ON DELETE SET NULL;
 
-ALTER TABLE "ChannelAudio" ADD FOREIGN KEY ("AudioID")
-REFERENCES "Audio" ("AudioID") ON DELETE SET NULL;
+ALTER TABLE channel_audio ADD FOREIGN KEY (audio_id)
+REFERENCES audio (audio_id) ON DELETE SET NULL;
 
-ALTER TABLE "ChannelLinks" ADD FOREIGN KEY ("ChannelID")
-REFERENCES "Channels" ("ID") ON DELETE SET NULL;
+ALTER TABLE channel_links ADD FOREIGN KEY (channel_id)
+REFERENCES channels (id) ON DELETE SET NULL;
 
-ALTER TABLE "ChannelLinks" ADD FOREIGN KEY ("SenderID")
-REFERENCES "Users" ("ID") ON DELETE SET NULL;
+ALTER TABLE channel_links ADD FOREIGN KEY (sender_id)
+REFERENCES users (id) ON DELETE SET NULL;
 
-ALTER TABLE "ChannelLinks" ADD FOREIGN KEY ("LinkID")
-REFERENCES "Links" ("LinkID") ON DELETE SET NULL;
+ALTER TABLE channel_links ADD FOREIGN KEY (link_id)
+REFERENCES links (link_id) ON DELETE SET NULL;
