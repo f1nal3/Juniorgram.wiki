@@ -44,11 +44,6 @@ CREATE TABLE channels (
   pinned_msg    text
 );
 
-CREATE TABLE channel_users (
-  channel_id    int          NOT NULL,
-  user_id       int          NOT NULL
-);
-
 CREATE TABLE channel_msgs (
   channel_id    int          NOT NULL,
   sender_id     int          NOT NULL,
