@@ -1,4 +1,4 @@
-![JG](blob:https://dbdiagram.io/ec2b4cf0-19f9-4d04-ad04-4bf9ba0cfff8)
+![JG](https://user-images.githubusercontent.com/47822816/119483029-3a245580-bd5d-11eb-9b4a-8bf7bf776c0c.png)
 https://dbdiagram.io/embed/606dfd09ecb54e10c33f2f76
 
 CREATE TABLE users (
