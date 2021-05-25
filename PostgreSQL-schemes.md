@@ -32,7 +32,7 @@ CREATE TABLE user_owns_msgs (
   msg          text         NOT NULL
 );
 
-CREATE TABLE user_channles_data (
+CREATE TABLE user_channles (
   user_id       int          NOT NULL,
   channel_id    int          NOT NULL
 );
@@ -130,10 +130,10 @@ REFERENCES users (id) ON DELETE SET NULL;
 ALTER TABLE user_owns_msgs ADD FOREIGN KEY (from_id)
 REFERENCES users (id) ON DELETE SET NULL;
 
-ALTER TABLE user_channles_data ADD FOREIGN KEY (user_id)
+ALTER TABLE user_channles ADD FOREIGN KEY (user_id)
 REFERENCES users (id) ON DELETE SET NULL;
 
-ALTER TABLE user_channles_data ADD FOREIGN KEY (channel_id)
+ALTER TABLE user_channles ADD FOREIGN KEY (channel_id)
 REFERENCES channels (id) ON DELETE SET NULL;
 
 ALTER TABLE channels ADD FOREIGN KEY (creator_id)
