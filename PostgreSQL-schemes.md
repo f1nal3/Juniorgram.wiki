@@ -34,7 +34,7 @@ CREATE TABLE user_channles (
 );
 
 CREATE TABLE msgs (
-  msg_id int PRIMARY KEY,
+  msg_id serial PRIMARY KEY,
   sender_id int NOT NULL,
   send_time timestamp,
   msg text NOT NULL
