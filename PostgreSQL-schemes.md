@@ -66,7 +66,7 @@ CREATE TABLE channel_msgs (
 CREATE TABLE channels (
   id serial PRIMARY KEY,
   channel_name varchar(64) UNIQUE,
-  creator_id int UNIQUE NOT NULL
+  creator_id int NOT NULL
 );
 
 CREATE TABLE channel_images (
