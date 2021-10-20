@@ -122,7 +122,7 @@ some() method, specifying a function defined in step 2 as a callback.
 than the total amount of bytes to be read (that is, the size of an expected message), 
 initiate a new asynchronous reading operation to read the next portion of data.
 
-<h5> Code example </h4>
+<h5> Code example </h5>
 
 ```c++
 #include <asio.hpp>
