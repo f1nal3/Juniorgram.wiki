@@ -485,12 +485,12 @@ void async_write(
     WriteHandler handler);
 ```
 
-<h5> Algorithm </h4>
+<h4> Algorithm </h4>
 
 The asynchronous write algorithm is the same as when using the function ```async_write_some``` except for item 7 of 
 the algorithm. It doesn't exists.
 
-<h5> Code example </h4>
+<h4> Code example </h4>
 
 ```c++
 #include <asio.hpp>
