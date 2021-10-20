@@ -102,7 +102,7 @@ the socket to the buffer. This method guarantees that <b>at least one byte</b> w
 asynchronous operation if an error does not occur. This means that, in a general case, in order to read all 
 the data from the socket, we may need to perform this asynchronous operation several times.
 
-<h5> Algorithm </h4>
+<h5> Algorithm </h5>
 
 The following algorithm describes the steps required to implement an application, which reads data from 
 a socket asynchronously. Note that this algorithm provides a possible way to implement such an application.
@@ -122,7 +122,7 @@ some() method, specifying a function defined in step 2 as a callback.
 than the total amount of bytes to be read (that is, the size of an expected message), 
 initiate a new asynchronous reading operation to read the next portion of data.
 
-<h5> Code example </h5>
+<h4> Code example </h4>
 
 ```c++
 #include <asio.hpp>
@@ -242,12 +242,12 @@ void async_read(
 
 More overloads you can see in [Boost Documentation](https://www.boost.org/doc/libs/1_76_0/doc/html/boost_asio/reference/async_read.html).
 
-<h5> Algorithm </h4>
+<h4> Algorithm </h4>
 
 The asynchronous reading algorithm is the same as when using the function ```async_read_some``` except for item 7 of 
 the algorithm. It doesn't exists.
 
-<h5> Code example </h4>
+<h4> Code example </h4>
 
 ```c++
 #include <asio.hpp>
