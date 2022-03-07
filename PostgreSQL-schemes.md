@@ -28,7 +28,7 @@ CREATE TABLE "user_friends_data" (
   "friend_id" int UNIQUE NOT NULL
 );
 
-CREATE TABLE "user_channles" (
+CREATE TABLE "user_channels" (
   "user_id" int NOT NULL,
   "channel_id" int NOT NULL
 );
@@ -141,9 +141,9 @@ ALTER TABLE "user_friends_data" ADD FOREIGN KEY ("user_id") REFERENCES "users" (
 
 ALTER TABLE "user_friends_data" ADD FOREIGN KEY ("friend_id") REFERENCES "users" ("id");
 
-ALTER TABLE "user_channles" ADD FOREIGN KEY ("user_id") REFERENCES "users" ("id");
+ALTER TABLE "user_channels" ADD FOREIGN KEY ("user_id") REFERENCES "users" ("id");
 
-ALTER TABLE "user_channles" ADD FOREIGN KEY ("channel_id") REFERENCES "channels" ("id");
+ALTER TABLE "user_channels" ADD FOREIGN KEY ("channel_id") REFERENCES "channels" ("id");
 
 ALTER TABLE "msg_reactions" ADD FOREIGN KEY ("msg_id") REFERENCES "msgs" ("msg_id");
 
